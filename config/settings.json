@@ -1,0 +1,199 @@
+{
+  "app": {
+    "window_title": "HandGestureAssistant - Trợ lý cử chỉ tay",
+    "exit_key": "q",
+    "toggle_pause_key": "p",
+    "cycle_mode_key": "m",
+    "toggle_sleep_key": "l",
+    "cycle_view_key": "v",
+    "default_mode": "MOUSE",
+    "control_hand": "Right",
+    "fallback_to_any_hand": true,
+    "opencv_num_threads": 4
+  },
+  "camera": {
+    "device_id": 0,
+    "backend": "MSMF",
+    "fourcc": "",
+    "read_timeout_sec": 2.0,
+    "width": 640,
+    "height": 480,
+    "target_fps": 60,
+    "flip_horizontal": true,
+    "buffer_size": 1
+  },
+  "hand_detector": {
+    "model_path": "models/hand_landmarker.task",
+    "running_mode": "LIVE_STREAM",
+    "delegate": "CPU",
+    "max_num_hands": 1,
+    "idle_detect_interval": 3,
+    "min_detection_confidence": 0.7,
+    "min_presence_confidence": 0.6,
+    "min_tracking_confidence": 0.6
+  },
+  "gesture_math": {
+    "scale_ref_px": 100.0,
+    "pinch_threshold_px": 38.0,
+    "click_release_threshold_px": 52.0,
+    "volume_min_dist_px": 25.0,
+    "volume_max_dist_px": 145.0,
+    "finger_fold_ratio": 0.88,
+    "thumb_fold_ratio": 0.88,
+    "finger_extended_angle_deg": 130.0,
+    "swipe_min_distance_px": 85.0,
+    "swipe_max_duration_sec": 0.5,
+    "swipe_axis_ratio": 1.35,
+    "stability_frames": 2
+  },
+  "gesture_bindings": {
+    "modes": ["MOUSE", "AUDIO", "MEDIA"],
+    "mode_switch_gesture": "SHAKA",
+    "mode_switch_hold_sec": 0.6,
+    "action_hold_sec": 0.25,
+    "hold_grace_sec": 0.15,
+    "mouse": {
+      "cursor_landmark_id": 9,
+      "freeze_gestures": ["FIST", "V_SIGN", "THREE"],
+      "scroll_gesture": "POINTING",
+      "scroll_neutral_angle_deg": 90.0,
+      "scroll_deadzone_deg": 18.0,
+      "scroll_up_target_angle_deg": 135.0,
+      "scroll_up_max_angle_deg": 195.0,
+      "scroll_down_target_angle_deg": 45.0,
+      "scroll_down_min_angle_deg": 0.0,
+      "scroll_max_speed_mult": 2.5,
+      "drag_hold_sec": 0.45,
+      "static_actions": {
+        "V_SIGN": "RIGHT_CLICK",
+        "THREE": "DOUBLE_CLICK"
+      }
+    },
+    "audio": {
+      "static_actions": {
+        "ROCK": "TOGGLE_MUTE"
+      }
+    },
+    "media": {
+      "swipe_min_fingers": 3,
+      "swipe_gestures": ["OPEN_PALM", "FOUR"],
+      "swipe_actions": {
+        "RIGHT": "NEXT_TRACK",
+        "LEFT": "PREV_TRACK"
+      },
+      "static_actions": {
+        "FIST": "PLAY_PAUSE"
+      }
+    }
+  },
+  "two_handed": {
+    "enabled": false,
+    "modifiers": {
+      "POINTING": "CLICK",
+      "V_SIGN": "SCROLL",
+      "THREE": "AUDIO",
+      "ROCK": "RIGHT_CLICK",
+      "FIST": "FREEZE"
+    },
+    "drag_hold_sec": 0.45,
+    "scroll_deadzone_px": 18.0,
+    "scroll_max_speed_mult": 2.5,
+    "audio_margin_top_px": 100,
+    "audio_margin_bottom_px": 100
+  },
+  "cooldown": {
+    "default_sec": 0.5,
+    "left_click_sec": 0.35,
+    "right_click_sec": 0.5,
+    "double_click_sec": 0.6,
+    "scroll_sec": 0.08,
+    "volume_step_sec": 0.05,
+    "mute_toggle_sec": 1.0,
+    "media_action_sec": 0.8,
+    "mode_switch_sec": 1.2,
+    "swipe_sec": 0.9
+  },
+  "controllers": {
+    "mouse": {
+      "smoothing_factor": 4.5,
+      "adaptive_smoothing": true,
+      "max_ema_alpha": 0.65,
+      "speed_scale_px": 120.0,
+      "frame_margin_px": 130,
+      "margin_left_px": 135,
+      "margin_right_px": 135,
+      "margin_top_px": 135,
+      "margin_bottom_px": 120,
+      "scroll_speed": 40,
+      "deadzone_px": 3.5
+    },
+    "audio": {
+      "min_volume_pct": 0,
+      "max_volume_pct": 100,
+      "volume_step_pct": 2,
+      "smoothing_alpha": 0.3,
+      "poll_interval_sec": 0.5
+    },
+    "media": {
+      "enabled": true,
+      "supported_actions": ["PLAY_PAUSE", "NEXT_TRACK", "PREV_TRACK", "STOP"]
+    }
+  },
+  "visualizer": {
+    "show_fps": true,
+    "fps_smoothing_alpha": 0.1,
+    "show_landmarks": true,
+    "show_bounding_box": true,
+    "show_active_zone": true,
+    "show_hud_panel": true,
+    "font_scale": 0.6,
+    "font_thickness": 1,
+    "colors_bgr": {
+      "primary": [0, 255, 128],
+      "secondary": [255, 191, 0],
+      "warning": [0, 165, 255],
+      "danger": [0, 0, 255],
+      "text": [255, 255, 255],
+      "hud_bg": [30, 30, 30]
+    }
+  },
+  "benchmark": {
+    "report_interval_sec": 5.0,
+    "warmup_frames": 30
+  },
+  "auto_sleep": {
+    "enabled": true,
+    "start_sleeping": false,
+    "no_hand_timeout_sec": 6.0,
+    "idle_timeout_sec": 30.0,
+    "sleep_detect_interval": 6,
+    "wake_gesture": "OPEN_PALM",
+    "wake_hold_sec": 0.85,
+    "wake_hold_grace_sec": 0.12,
+    "wake_max_step_px": 25.0,
+    "wake_grace_sec": 0.35,
+    "activity_move_px": 6.0
+  },
+  "window": {
+    "initial_state": "NORMAL",
+    "pip_width": 320,
+    "pip_height": 240,
+    "pip_corner": "bottom_right",
+    "pip_margin_x": 20,
+    "pip_margin_y": 60,
+    "close_to_tray": true
+  },
+  "tray": {
+    "enabled": true
+  },
+  "paths": {
+    "gesture_samples_csv": "data/gesture_samples.csv",
+    "action_history_csv": "data/logs/action_history.csv"
+  },
+  "logger": {
+    "enabled": true,
+    "log_to_console": true,
+    "log_to_csv": true,
+    "max_log_rows": 10000
+  }
+}
